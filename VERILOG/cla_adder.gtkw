@@ -1,0 +1,51 @@
+[*]
+[*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
+[*] Wed Nov 20 05:53:57 2024
+[*]
+[dumpfile] "/home/welcome/Desktop/VLSI/Project/Verilog/cla_adder_tb.vcd"
+[dumpfile_mtime] "Wed Nov 20 05:53:04 2024"
+[dumpfile_size] 18256
+[savefile] "/home/welcome/Desktop/VLSI/Project/Verilog/cla_adder.gtkw"
+[timestart] 0
+[size] 1920 935
+[pos] -51 -51
+*-5.068136 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 233
+[signals_width] 78
+[sst_expanded] 1
+[sst_vpaned_height] 260
+@28
+cla_adder_tb.clk
+@800022
+cla_adder_tb.A[3:0]
+@28
+(0)cla_adder_tb.A[3:0]
+(1)cla_adder_tb.A[3:0]
+(2)cla_adder_tb.A[3:0]
+(3)cla_adder_tb.A[3:0]
+@1001200
+-group_end
+@800022
+cla_adder_tb.B[3:0]
+@28
+(0)cla_adder_tb.B[3:0]
+(1)cla_adder_tb.B[3:0]
+(2)cla_adder_tb.B[3:0]
+(3)cla_adder_tb.B[3:0]
+@1001200
+-group_end
+@28
+cla_adder_tb.C0
+@800022
+cla_adder_tb.S[3:0]
+@28
+(0)cla_adder_tb.S[3:0]
+(1)cla_adder_tb.S[3:0]
+(2)cla_adder_tb.S[3:0]
+(3)cla_adder_tb.S[3:0]
+@1001200
+-group_end
+@28
+cla_adder_tb.C_4
+[pattern_trace] 1
+[pattern_trace] 0

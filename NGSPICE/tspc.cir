@@ -1,0 +1,127 @@
+* .include TSMC_180nm.txt
+* .param SUPPLY=1.8
+* .global gnd vdd
+
+* .param width_N = 1.8u
+* .param LAMBDA = 0.09u
+
+* .param Wp = {width_N}
+* .param Wn = {2*width_N}
+
+* Vdd vdd 0 DC 1.8V
+* Vclk clk 0 PULSE(0 1.8 0n 0 0 1n 2n)  
+* VD D 0 PULSE(1.8 0 0 0 0 2n 4n)
+
+
+* .subckt nlatch ip op clk vdd gnd
+* M1 X ip vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+* M2 op clk X vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+* M3 op ip gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+* .ends nlatch
+
+* .subckt platch ip op clk vdd gnd
+* M4 op ip vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+* M5 op clk X gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+* M6 X ip gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+* .ends platch
+
+* .subckt inv X Y vdd gnd Wp Wn LAMBDA
+
+* M1 Y X vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+* M2 Y X gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+* .ends
+
+* .subckt ff D out clk vdd gnd
+
+* X1 D B clk vdd 0 nlatch
+* X2 B X clk vdd 0 nlatch
+* X3 X A clk vdd 0 platch
+* X4 A Q clk vdd 0 platch
+
+* Xinv1 Q out_not vdd gnd Wp Wn LAMBDA inv
+* Xinv2 out_not out vdd gnd Wp Wn LAMBDA inv
+
+* .ends
+
+* X1 D Q clk vdd gnd ff
+
+* .tran 0.01n 10n
+
+* .control
+* set hcopypscolor = 1 
+* set color0=white
+* set color1=black
+ 
+*   run
+*   set curplottitle = Khyathi_Sri_2023102065_qpart3
+*   plot 4+v(clk) 2+v(D) v(Q)
+
+* .endc
+
+* .end
+
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.global gnd vdd
+
+.param width_N = 1.8u
+.param LAMBDA = 0.09u
+
+.param Wp = {width_N}
+.param Wn = {2*width_N}
+
+Vdd vdd 0 DC 1.8V
+Vclk clk 0 PULSE(1.8 0 0 0 0 3n 6n)  
+VD D 0 PULSE(1.8 0 0n 0 0 2.855n 20n)
+
+
+.subckt nlatch ip op clk vdd gnd
+M1 X ip vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 op clk X vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M3 op ip gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends nlatch
+
+.subckt platch ip op clk vdd gnd
+M4 op ip vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M5 op clk X gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+M6 X ip gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends platch
+
+.subckt inv X Y vdd gnd Wp Wn LAMBDA
+
+M1 Y X vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 Y X gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+.ends
+
+.subckt ff D out clk vdd gnd
+
+X1 D B clk vdd 0 nlatch
+X2 B X clk vdd 0 nlatch
+X3 X A clk vdd 0 platch
+X4 A Q clk vdd 0 platch
+
+Xinv1 Q out_not vdd gnd Wp Wn LAMBDA inv
+Xinv2 out_not out vdd gnd Wp Wn LAMBDA inv
+
+.ends
+
+X1 D Q clk vdd gnd ff
+
+.tran 0.01n 20n
+
+.measure tran tpcq TRIG v(clk) VAL=0.9 RISE=1 TARG v(q) VAL=0.9 RISE=1
+
+.control
+  set hcopypscolor = 1 
+  set color0 = white
+  set color1 = black
+ 
+  run
+  set curplottitle = Khyathi_Sri_2023102065_q4
+  plot 4+v(clk) 2+v(D) v(Q)
+
+.endc
+
+.end

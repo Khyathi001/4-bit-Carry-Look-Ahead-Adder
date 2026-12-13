@@ -1,0 +1,68 @@
+$date
+	Wed Nov 20 11:09:16 2024
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module png_block_tb $end
+$var wire 4 ! P [3:0] $end
+$var wire 4 " G [3:0] $end
+$var reg 4 # Af [3:0] $end
+$var reg 4 $ Bf [3:0] $end
+$scope module uut $end
+$var wire 4 % Af [3:0] $end
+$var wire 4 & Bf [3:0] $end
+$var wire 4 ' P [3:0] $end
+$var wire 4 ( G [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 (
+b0 '
+b0 &
+b0 %
+b0 $
+b0 #
+b0 "
+b0 !
+$end
+#10
+b1111 !
+b1111 '
+b101 $
+b101 &
+b1010 #
+b1010 %
+#20
+b0 !
+b0 '
+b1111 "
+b1111 (
+b1111 $
+b1111 &
+b1111 #
+b1111 %
+#30
+b1011 !
+b1011 '
+b100 "
+b100 (
+b110 $
+b110 &
+b1101 #
+b1101 %
+#40
+b101 !
+b101 '
+b1010 "
+b1010 (
+b1110 $
+b1110 &
+b1011 #
+b1011 %
+#50

@@ -1,0 +1,58 @@
+* SPICE3 file created from and.ext - technology: scmos
+
+
+.include TSMC_180nm.txt
+.global vdd gnd
+
+VDD vdd 0 1.8V
+VA A 0 PULSE(0 1.8 0 0 0 1n 2n)
+VB B 0 PULSE(0 1.8 0 0 0 2n 4n)
+
+.option scale=0.09u
+
+M1000 a_2_n71# A a_n5_n71# Gnd CMOSN w=20 l=2
++  ad=200 pd=100 as=100 ps=50
+M1001 gnd B a_2_n71# Gnd CMOSN w=20 l=2
++  ad=150 pd=80 as=0 ps=0
+M1002 a_n5_n71# A vdd w_n11_n25# CMOSP w=40 l=2
++  ad=400 pd=180 as=600 ps=270
+M1003 a_n5_n71# B vdd w_n11_n25# CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 out a_n5_n71# vdd w_n11_n25# CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1005 gnd a_n5_n71# out Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=50 ps=30
+
+C0 a_2_n71# gnd 0.40fF
+C1 a_n5_n71# vdd 1.15fF
+C2 A a_n5_n71# 0.12fF
+C3 w_n11_n25# vdd 0.39fF
+C4 w_n11_n25# A 0.06fF
+C5 out gnd 0.14fF
+C6 a_2_n71# a_n5_n71# 0.26fF
+C7 out vdd 0.44fF
+C8 A B 0.23fF
+C9 w_n11_n25# a_n5_n71# 0.19fF
+C10 out a_n5_n71# 0.17fF
+C11 A vdd 0.02fF
+C12 B a_n5_n71# 0.42fF
+C13 w_n11_n25# out 0.06fF
+C14 w_n11_n25# B 0.06fF
+C15 gnd Gnd 0.39fF
+C16 a_2_n71# Gnd 0.12fF
+C17 out Gnd 0.14fF
+C18 vdd Gnd 0.09fF
+C19 a_n5_n71# Gnd 0.60fF
+C20 B Gnd 0.33fF
+C21 A Gnd 0.26fF
+C22 w_n11_n25# Gnd 4.60fF
+
+.tran 0.01n 5n
+
+.control
+run
+set curplottitle= Khyathi_2023102065
+plot 4+v(A) 2+v(B) v(out)
+.endc
+.end
+

@@ -1,0 +1,57 @@
+$date
+	Wed Nov 20 11:14:11 2024
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module sum_block_tb $end
+$var wire 4 ! Sf [3:0] $end
+$var reg 4 " C [3:0] $end
+$var reg 1 # C_0 $end
+$var reg 4 $ P [3:0] $end
+$scope module uut $end
+$var wire 4 % C [3:0] $end
+$var wire 1 # C_0 $end
+$var wire 4 & P [3:0] $end
+$var wire 4 ' Sf [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 '
+b0 &
+b0 %
+b0 $
+0#
+b0 "
+b0 !
+$end
+#10
+b1001 !
+b1001 '
+b1010 $
+b1010 &
+b1001 "
+b1001 %
+1#
+#20
+b111 !
+b111 '
+b1111 $
+b1111 &
+b1100 "
+b1100 %
+0#
+#30
+b1000 !
+b1000 '
+b101 $
+b101 &
+b110 "
+b110 %
+1#
+#40

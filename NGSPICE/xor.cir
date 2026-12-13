@@ -1,0 +1,43 @@
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.global gnd vdd
+
+.param width_N = 1.8u
+.param LAMBDA = 0.09u
+
+.param Wp = {width_N}
+.param Wn = {2*width_N}
+
+Vdd vdd gnd 'SUPPLY'
+Va1 A_1 gnd pulse 0 1.8 0n 0 0 2n 4n
+Vb1 B_1 gnd pulse 0 1.8 0n 0 0 4n 8n
+
+
+.subckt inv X Y vdd gnd Wp Wn LAMBDA
+M1 Y X vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 Y X gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends
+
+.subckt xor Y A B vdd gnd Wp Wn LAMBDA
+X1 B B_bar vdd gnd Wp Wn LAMBDA inv
+M1 Y B A vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 Y B_bar A gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M3 Y A B vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M4 Y A B_bar gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends
+
+X1 P1 A_1 B_1 vdd gnd Wp Wn LAMBDA xor
+
+.tran 0.1n 10n
+
+.control
+set hcopypscolor = 1 
+set color0=white
+set color1=black
+run
+set curplottitle= Khyathi_2023102065
+plot v(P1) 2+v(A_1) v(B_1)+4
+
+.endc
+.end

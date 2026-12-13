@@ -1,0 +1,55 @@
+* SPICE3 file created from xor1.ext - technology: scmos
+.include TSMC_180nm.txt
+.global vdd gnd
+
+VDD vdd 0 1.8V
+VA A 0 PULSE(0 1.8 0 0 0 10n 20n)
+VB B 0 PULSE(0 1.8 0 0 0 20n 40n)
+
+.option scale=0.09u
+
+M1000 a_n42_n70# B gnd Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=95 ps=48
+M1001 Out A a_n42_n70# Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=0 ps=0
+M1002 Out B A Vdd CMOSP w=40 l=2
++  ad=400 pd=180 as=200 ps=90
+M1003 Out A B Vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=200 ps=90
+M1004 Out a_n42_n70# A Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=95 ps=48
+M1005 a_n42_n70# B vdd Vdd CMOSP w=40 l=2
++  ad=200 pd=90 as=200 ps=90
+C0 B vdd 0.03fF
+C1 vdd a_n42_n70# 0.45fF
+C2 A Out 0.98fF
+C3 B A 0.16fF
+C4 A a_n42_n70# 0.05fF
+C5 B Out 0.52fF
+C6 Out a_n42_n70# 0.20fF
+C7 gnd a_n42_n70# 0.22fF
+C8 B a_n42_n70# 0.05fF
+C9 gnd Gnd 0.07fF
+C10 Out Gnd 2.39fF
+C11 a_n42_n70# Gnd 0.59fF
+C12 vdd Gnd 0.09fF
+C13 A Gnd 1.21fF
+C14 B Gnd 0.51fF
+
+.tran 0.01n 50n
+
+.control
+run
+set curplottitle= Khyathi_2023102065
+plot 4+v(A) 2+v(B) v(out)
+.endc
+.end
+
+
+
+
+
+
+
+
+

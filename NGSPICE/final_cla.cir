@@ -1,0 +1,295 @@
+.include TSMC_180nm.txt
+
+.param LAMBDA=0.09u
+.param SUPPLY=1.8
+.param width=1.8u
+.param width_n = {10*0.09u}
+.param width_p = {20*0.09u}
+.param Wp = 2*width
+.param Wn = width
+.global gnd vdd
+
+Vdd vdd gnd 'SUPPLY'
+* Vcin C0 gnd pulse 0 1.8 0n 0 0 2n 4n
+* Vclk clk gnd pulse 0 1.8 5n 0 0 1n 2n
+
+* Va1 A1 gnd pulse 0 1.8 0n 0 0 2n 4n
+* Va2 A2 gnd pulse 0 1.8 0n 0 0 4n 8n
+* Va3 A3 gnd pulse 0 1.8 0n 0 0 1n 2n
+* Va4 A4 gnd pulse 0 1.8 0n 0 0 8n 16n
+
+* Vb1 B1 gnd pulse 0 1.8 0n 0 0 4n 8n
+* Vb2 B2 gnd pulse 0 1.8 0n 0 0 8n 16n
+* Vb3 B3 gnd pulse 0 1.8 0n 0 0 2n 4n
+* Vb4 B4 gnd pulse 0 1.8 0n 0 0 1n 2n   
+* Vcin C0 gnd pulse 0 1.8 0n 0 0 2n 4n
+
+* Va1 A1 gnd pulse 1.8 0 0n 0 0 2n 10n
+* Va2 A2 gnd pulse 1.8 0 0n 0 0 2n 10n
+* Va3 A3 gnd pulse 1.8 0 0n 0 0 2n 10n
+* Va4 A4 gnd pulse 1.8 0 0n 0 0 2n 10n
+
+* Vb1 B1 gnd pulse 0 0 0n 0 0 2n 10n
+* Vb2 B2 gnd pulse 0 0 0n 0 0 2n 10n
+* Vb3 B3 gnd pulse 0 0 0n 0 0 2n 10n
+* Vb4 B4 gnd pulse 0 0 0n 0 0 2n 10n  
+* Vcin C0 gnd pulse 0 0 0n 0 0 2n 10n
+
+
+* Vdd vdd gnd 'SUPPLY'
+Va4 A4 gnd DC 1.8
+Va3 A3 gnd DC 0
+Va2 A2 gnd DC 0
+Va1 A1 gnd DC 1.8
+
+Vb4 B4 gnd DC 0
+Vb3 B3 gnd DC 1.8
+Vb2 B2 gnd DC 1.8
+Vb1 B1 gnd DC 0
+vc1 C0 gnd DC 0
+
+
+* Vcin C0 gnd DC 1
+Vclk clk gnd pulse 1.8 0 0n 0 0 2n 4n
+
+* Vdd vdd gnd 'SUPPLY'
+* Va1 A1 gnd pulse 0 1.8 0 0 0 2n 4n
+* Va2 A2 gnd pulse 0 1.8 0 0 0 4n 8n
+* Va3 a3 gnd pulse 0 1.8 0 0 0 8n 16n
+* Va4 a4 gnd pulse 0 1.8 0 0 0 16n 32n
+
+* Vb1 b1 gnd pulse 0 1.8 0 0 0 32n 64n
+* Vb2 b2 gnd pulse 0 1.8 0 0 0 64n 128n
+* Vb3 b3 gnd pulse 0 1.8 0 0 0 128n 256n
+* Vb4 b4 gnd pulse 0 1.8 0 0 0 256n 512n
+* Vcin c gnd pulse 0 1.8 0 0 0 2n 4n
+* Vclk clk gnd pulse 0 1.8 0 0 0 1n 2n
+
+
+
+.subckt inv X Y vdd gnd Wp Wn LAMBDA
+M1 Y X vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 Y X gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends
+
+.subckt and Y_bar A B vdd gnd Wp Wn LAMBDA
+M1 Y A vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M3 Y B vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M2 Y A Q gnd CMOSN W={Wn*2} L={2*LAMBDA} AS={5*Wn*2*LAMBDA} PS={10*LAMBDA+2*Wn*2} AD={5*Wn*2*LAMBDA} PD={10*LAMBDA+2*Wn*2}
+M4 Q B gnd gnd CMOSN W={Wn*2} L={2*LAMBDA} AS={5*Wn*2*LAMBDA} PS={10*LAMBDA+2*Wn*2} AD={5*Wn*2*LAMBDA} PD={10*LAMBDA+2*Wn*2}
+ X1 Y Y_bar vdd gnd Wp Wn LAMBDA inv
+.ends
+
+* .subckt xor Y_bar A B vdd gnd Wp Wn LAMBDA
+*  X1 A A_bar vdd gnd Wp Wn LAMBDA inv 
+*  X2 B B_bar vdd gnd Wp Wn LAMBDA inv
+*  X3 A A_bar B B_bar vdd gnd Wn Y PTL  
+*  X4 Y Y_bar vdd gnd Wp Wn LAMBDA inv
+* .ends
+
+.subckt xor Y A B vdd gnd Wp Wn LAMBDA
+X1 B B_bar vdd gnd Wp Wn LAMBDA inv
+M1 Y B A vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 Y B_bar A gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M3 Y A B vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M4 Y A B_bar gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends
+
+
+.subckt nlatch ip op clk vdd gnd
+M1 X ip vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 op clk X vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M3 op ip gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends nlatch
+
+.subckt platch ip op clk vdd gnd
+M4 op ip vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M5 op clk X gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+M6 X ip gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+.ends platch
+
+.subckt inv X Y vdd gnd Wp Wn LAMBDA
+
+M1 Y X vdd vdd CMOSP W={Wp} L={2*LAMBDA} AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+M2 Y X gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+.ends
+
+.subckt ff D out clk vdd gnd
+
+X1 D B clk vdd 0 nlatch
+X2 B X clk vdd 0 nlatch
+X3 X A clk vdd 0 platch
+X4 A Q clk vdd 0 platch
+
+Xinv1 Q out_not vdd gnd Wp Wn LAMBDA inv
+Xinv2 out_not out vdd gnd Wp Wn LAMBDA inv
+
+.ends
+
+
+.subckt C1_gen P1 G1 C0 C1 
+
+M1  t1 P1 vdd vdd CMOSP W={2*Wp} L={2*LAMBDA} AS={5*2*Wp*LAMBDA} PS={10*LAMBDA+2*Wp*2} AD={5*Wp*2*LAMBDA} PD={10*LAMBDA+2*Wp*2}
+M2 t1 C0 vdd vdd CMOSP W={2*Wp} L={2*LAMBDA} AS={5*2*Wp*LAMBDA} PS={10*LAMBDA+2*Wp*2} AD={5*Wp*2*LAMBDA} PD={10*LAMBDA+2*Wp*2}
+M3 C1_bar G1 t1 vdd CMOSP W={2*Wp} L={2*LAMBDA} AS={5*2*Wp*LAMBDA} PS={10*LAMBDA+2*Wp*2} AD={5*Wp*2*LAMBDA} PD={10*LAMBDA+2*Wp*2}
+
+M4 C1_bar P1 t2 gnd CMOSN W={2*Wn} L={2*LAMBDA} AS={5*2*Wn*LAMBDA} PS={10*LAMBDA+2*2*Wn} AD={5*2*Wn*LAMBDA} PD={10*LAMBDA+2*2*Wn} 
+M5 t2 C0 gnd gnd CMOSN W={2*Wn} L={2*LAMBDA} AS={5*2*Wn*LAMBDA} PS={10*LAMBDA+2*2*Wn} AD={5*2*Wn*LAMBDA} PD={10*LAMBDA+2*2*Wn} 
+M6 C1_bar G1 gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+X1 C1_bar C1 vdd gnd Wp Wn LAMBDA inv
+
+.ends
+
+.subckt C2_gen P2 P1 G2 G1 C0 C2 
+M1 t2 P2 vdd vdd CMOSP W={1.5*Wp} L={2*LAMBDA} AS={5*1.5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp*1.5} AD={5*Wp*1.5*LAMBDA} PD={10*LAMBDA+2*Wp*1.5}
+M2 C2_bar G2 t2 vdd CMOSP W={Wp*3} L={2*LAMBDA} AS={5*Wp*3*LAMBDA} PS={10*LAMBDA+2*Wp*3} AD={5*Wp*3*LAMBDA} PD={10*LAMBDA+2*Wp*3}
+M3 t2 G1 t1 vdd CMOSP W={Wp*3} L={2*LAMBDA} AS={5*Wp*3*LAMBDA} PS={10*LAMBDA+2*Wp*3} AD={5*Wp*3*LAMBDA} PD={10*LAMBDA+2*Wp*3}
+M4 t1 P1 vdd vdd CMOSP W={Wp*3} L={2*LAMBDA} AS={5*Wp*3*LAMBDA} PS={10*LAMBDA+2*Wp*3} AD={5*Wp*3*LAMBDA} PD={10*LAMBDA+2*Wp*3}
+M5 t1 C0 vdd vdd CMOSP W={Wp*3} L={2*LAMBDA} AS={5*Wp*3*LAMBDA} PS={10*LAMBDA+2*Wp*3} AD={5*Wp*3*LAMBDA} PD={10*LAMBDA+2*Wp*3}
+
+M6 C2_bar P2 t3 gnd CMOSN W={3*Wn} L={2*LAMBDA} AS={5*Wn*3*LAMBDA} PS={10*LAMBDA+2*Wn*3} AD={5*Wn*3*LAMBDA} PD={10*LAMBDA+2*Wn*3}
+M7 t3 P1 t4 gnd CMOSN W={3*Wn} L={2*LAMBDA} AS={5*Wn*3*LAMBDA} PS={10*LAMBDA+2*Wn*3} AD={5*Wn*3*LAMBDA} PD={10*LAMBDA+2*Wn*3}
+M8 t4 C0 gnd gnd CMOSN W={3*Wn} L={2*LAMBDA} AS={5*Wn*3*LAMBDA} PS={10*LAMBDA+2*Wn*3} AD={5*Wn*3*LAMBDA} PD={10*LAMBDA+2*Wn*3}
+M9 t3 G1 gnd gnd CMOSN W={1.5*Wn} L={2*LAMBDA} AS={5*Wn*1.5*LAMBDA} PS={10*LAMBDA+2*Wn*1.5} AD={5*Wn*1.5*LAMBDA} PD={10*LAMBDA+2*Wn*1.5}
+M10 C2_bar G2 gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+X1 C2_bar C2 vdd gnd Wp Wn LAMBDA inv
+.ends
+
+.subckt C3_gen P3 P2 P1 G3 G2 G1 C0 C3 
+M1 t3 P3 vdd vdd CMOSP W={Wp*1.33} L={2*LAMBDA} AS={5*Wp*1.33*LAMBDA} PS={10*LAMBDA+2*Wp*1.33} AD={5*Wp*1.33*LAMBDA} PD={10*LAMBDA+2*Wp*1.33}
+M2 C3_bar G3 t3 vdd CMOSP W={Wp*4} L={2*LAMBDA} AS={5*Wp*4*LAMBDA} PS={10*LAMBDA+2*Wp*4} AD={5*Wp*4*LAMBDA} PD={10*LAMBDA+2*Wp*4}
+M3 t2 P2 vdd vdd CMOSP W={Wp*2} L={2*LAMBDA} AS={5*Wp*2*LAMBDA} PS={10*LAMBDA+2*Wp*2} AD={5*Wp*2*LAMBDA} PD={10*LAMBDA+2*Wp*2} 
+M4 t3 G2 t2 vdd CMOSP W={Wp*4} L={2*LAMBDA} AS={5*Wp*4*LAMBDA} PS={10*LAMBDA+2*Wp*4} AD={5*Wp*4*LAMBDA} PD={10*LAMBDA+2*Wp*4}
+M5 t1 P1 vdd vdd CMOSP W={Wp*4} L={2*LAMBDA} AS={5*Wp*4*LAMBDA} PS={10*LAMBDA+2*Wp*4} AD={5*Wp*4*LAMBDA} PD={10*LAMBDA+2*Wp*4}
+M6 t1 C0 vdd vdd CMOSP W={Wp*4} L={2*LAMBDA} AS={5*Wp*4*LAMBDA} PS={10*LAMBDA+2*Wp*4} AD={5*Wp*4*LAMBDA} PD={10*LAMBDA+2*Wp*4}
+M7 t2 G1 vdd vdd CMOSP W={Wp*4} L={2*LAMBDA} AS={5*Wp*4*LAMBDA} PS={10*LAMBDA+2*Wp*4} AD={5*Wp*4*LAMBDA} PD={10*LAMBDA+2*Wp*4}
+
+
+M8 C3_bar P3 t4 gnd CMOSN W={4*Wn} L={2*LAMBDA} AS={5*Wn*4*LAMBDA} PS={10*LAMBDA+2*Wn*4} AD={5*Wn*4*LAMBDA} PD={10*LAMBDA+2*Wn*4}
+M9 t4 P2 t5 gnd CMOSN W={4*Wn} L={2*LAMBDA} AS={5*Wn*4*LAMBDA} PS={10*LAMBDA+2*Wn*4} AD={5*Wn*4*LAMBDA} PD={10*LAMBDA+2*Wn*4}
+M10 t5 P1 t6 gnd CMOSN W={4*Wn} L={2*LAMBDA} AS={5*Wn*4*LAMBDA} PS={10*LAMBDA+2*Wn*4} AD={5*Wn*4*LAMBDA} PD={10*LAMBDA+2*Wn*4}
+M11 t6 C0 gnd gnd CMOSN W={4*Wn} L={2*LAMBDA} AS={5*Wn*4*LAMBDA} PS={10*LAMBDA+2*Wn*4} AD={5*Wn*4*LAMBDA} PD={10*LAMBDA+2*Wn*4}
+M12 t5 G1 gnd gnd CMOSN W={2*Wn} L={2*LAMBDA} AS={5*Wn*2*LAMBDA} PS={10*LAMBDA+2*2*Wn} AD={5*Wn*2*LAMBDA} PD={10*LAMBDA+2*Wn*2}
+M13 t4 G2 gnd gnd CMOSN W={1.33*Wn} L={2*LAMBDA} AS={5*Wn*1.33*LAMBDA} PS={10*LAMBDA+2*Wn*1.33} AD={5*Wn*1.33*LAMBDA} PD={10*LAMBDA+2*Wn*1.33}
+M14 C3_bar G3 gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+X1 C3_bar C3 vdd gnd Wp Wn LAMBDA inv
+.ends
+
+.subckt C4_gen P4 P3 P2 P1 G4 G3 G2 G1 C0 C4 
+M1 t3 P4 vdd vdd CMOSP W={Wp*1.25} L={2*LAMBDA} AS={5*Wp*1.25*LAMBDA} PS={10*LAMBDA+2*Wp*1.25} AD={5*Wp*1.25*LAMBDA} PD={10*LAMBDA+2*Wp*1.25}
+M2 C4_bar G4 t4 vdd CMOSP W={Wp*5} L={2*LAMBDA} AS={5*Wp*5*LAMBDA} PS={10*LAMBDA+2*Wp*5} AD={5*Wp*5*LAMBDA} PD={10*LAMBDA+2*Wp*5}
+M3 t3 P3 vdd vdd CMOSP W={Wp*1.66} L={2*LAMBDA} AS={5*Wp*1.66*LAMBDA} PS={10*LAMBDA+2*Wp*1.66} AD={5*Wp*1.66*LAMBDA} PD={10*LAMBDA+2*Wp*1.66} 
+M4 t4 G3 t3 vdd CMOSP W={Wp*5} L={2*LAMBDA} AS={5*Wp*5*LAMBDA} PS={10*LAMBDA+2*Wp*5} AD={5*Wp*5*LAMBDA} PD={10*LAMBDA+2*Wp*5}
+M5 t2 P2 vdd vdd CMOSP W={Wp*2.5} L={2*LAMBDA} AS={5*Wp*2.5*LAMBDA} PS={10*LAMBDA+2*Wp*2.5} AD={5*Wp*2.5*LAMBDA} PD={10*LAMBDA+2*Wp*2.5}
+M6 t3 G2 t2 vdd CMOSP W={Wp*5} L={2*LAMBDA} AS={5*Wp*5*LAMBDA} PS={10*LAMBDA+2*Wp*5} AD={5*Wp*5*LAMBDA} PD={10*LAMBDA+2*Wp*5}
+M7 t1 P1 vdd vdd CMOSP W={Wp*5} L={2*LAMBDA} AS={5*Wp*5*LAMBDA} PS={10*LAMBDA+2*Wp*5} AD={5*Wp*5*LAMBDA} PD={10*LAMBDA+2*Wp*5}
+M8 t2 G1 t1 vdd CMOSP W={Wp*5} L={2*LAMBDA} AS={5*Wp*5*LAMBDA} PS={10*LAMBDA+2*Wp*5} AD={5*Wp*5*LAMBDA} PD={10*LAMBDA+2*Wp*5}
+M9 t1 C0 vdd vdd CMOSP W={Wp*5} L={2*LAMBDA} AS={5*Wp*5*LAMBDA} PS={10*LAMBDA+2*Wp*5} AD={5*Wp*5*LAMBDA} PD={10*LAMBDA+2*Wp*5}
+
+M10 C4_bar P4 t5 gnd CMOSN W={Wn*5} L={2*LAMBDA} AS={5*Wn*5*LAMBDA} PS={10*LAMBDA+2*Wn*5} AD={5*Wn*5*LAMBDA} PD={10*LAMBDA+2*Wn*5}
+M11 t5 P3 t6 gnd CMOSN W={Wn*5} L={2*LAMBDA} AS={5*Wn*5*LAMBDA} PS={10*LAMBDA+2*Wn*5} AD={5*Wn*5*LAMBDA} PD={10*LAMBDA+2*Wn*5}
+M12 t6 P2 t7 gnd CMOSN W={Wn*5} L={2*LAMBDA} AS={5*Wn*5*LAMBDA} PS={10*LAMBDA+2*Wn*5} AD={5*Wn*5*LAMBDA} PD={10*LAMBDA+2*Wn*5}
+M13 t7 P1 t8 gnd CMOSN W={Wn*5} L={2*LAMBDA} AS={5*Wn*5*LAMBDA} PS={10*LAMBDA+2*Wn*5} AD={5*Wn*5*LAMBDA} PD={10*LAMBDA+2*Wn*5}
+M14 t8 C0 gnd gnd CMOSN W={Wn*5} L={2*LAMBDA} AS={5*Wn*5*LAMBDA} PS={10*LAMBDA+2*Wn*5} AD={5*Wn*5*LAMBDA} PD={10*LAMBDA+2*Wn*5}
+M15 t7 G1 gnd gnd CMOSN W={Wn*2.5} L={2*LAMBDA} AS={5*Wn*2.5*LAMBDA} PS={10*LAMBDA+2*Wn*2.5} AD={5*Wn*2.5*LAMBDA} PD={10*LAMBDA+2*Wn*2.5}
+M16 t6 G2 gnd gnd CMOSN W={Wn*1.66} L={2*LAMBDA} AS={5*Wn*1.66*LAMBDA} PS={10*LAMBDA+2*Wn*1.66} AD={5*Wn*1.66*LAMBDA} PD={10*LAMBDA+2*Wn*1.66}
+M17 t5 G3 gnd gnd CMOSN W={Wn*1.25} L={2*LAMBDA} AS={5*Wn*1.25*LAMBDA} PS={10*LAMBDA+2*Wn*1.25} AD={5*Wn*1.25*LAMBDA} PD={10*LAMBDA+2*Wn*1.25}
+M18 C4_bar G4 gnd gnd CMOSN W={Wn} L={2*LAMBDA} AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+X1 C4_bar C4 vdd gnd Wp Wn LAMBDA inv
+.ends
+
+
+.subckt sum P C S vdd gnd 
+X1 S P C vdd gnd Wp Wn LAMBDA xor
+.ends
+
+X1 A1 A_1 clk vdd gnd ff
+X2 A2 A_2 clk vdd gnd ff
+X3 A3 A_3 clk vdd gnd ff
+X4 A4 A_4 clk vdd gnd ff
+
+X5 B1 B_1 clk vdd gnd ff
+X6 B2 B_2 clk vdd gnd ff
+X7 B3 B_3 clk vdd gnd ff
+X8 B4 B_4 clk vdd gnd ff
+
+X9 C0 C_0 clk vdd gnd ff
+
+X11 P1 A_1 B_1 vdd gnd Wp Wn LAMBDA xor
+X12 P2 A_2 B_2 vdd gnd Wp Wn LAMBDA xor
+x13 P3 A_3 B_3 vdd gnd Wp Wn LAMBDA xor
+X14 P4 A_4 B_4 vdd gnd Wp Wn LAMBDA xor
+
+X15 G1 A_1 B_1 vdd gnd Wp Wn LAMBDA and
+X16 G2 A_2 B_2 vdd gnd Wp Wn LAMBDA and
+X17 G3 A_3 B_3 vdd gnd Wp Wn LAMBDA and
+X18 G4 A_4 B_4 vdd gnd Wp Wn LAMBDA and
+
+X19 P1 G1 C_0 C1 C1_gen
+X20 P2 P1 G2 G1 C_0 C2 C2_gen 
+x21 P3 P2 P1 G3 G2 G1 C_0 C3 C3_gen 
+X22 P4 P3 P2 P1 G4 G3 G2 G1 C_0 C4 C4_gen 
+
+X23 S1 P1 C_0 vdd gnd Wp Wn LAMBDA xor
+X24 S2 P2 C1 vdd gnd Wp Wn LAMBDA xor
+X25 S3 P3 C2 vdd gnd Wp Wn LAMBDA xor
+X26 S4 P4 C3 vdd gnd Wp Wn LAMBDA xor
+
+X27 S1 S_1 clk vdd gnd ff
+X28 S2 S_2 clk vdd gnd ff
+X29 S3 S_3 clk vdd gnd ff
+X30 S4 S_4 clk vdd gnd ff
+
+X10 C4 C_4 clk vdd gnd ff
+
+X31 S_1 SS1 vdd gnd width_p width_n LAMBDA inv
+X32 S_2 SS2 vdd gnd width_p width_n LAMBDA inv
+X33 S_3 SS3 vdd gnd width_p width_n LAMBDA inv
+X34 S_4 SS4 vdd gnd width_p width_n LAMBDA inv
+
+
+.tran 0.01n 20n
+
+* .measure tran tpdr1 TRIG v(A_1) VAL=0.9 RISE=1 TARG v(S4) VAL=0.9 RISE=1
+* .measure tran tpdf1 TRIG v(A_1) VAL=0.9 FALL=1 TARG v(S4) VAL=0.9 FALL=1
+* .measure tran tpd1 param='(tpdr1+tpdf1)/2'
+
+* .measure tran tpdr1 TRIG v(A_1) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1
+* .measure tran tpdf1 TRIG v(A_1) VAL=0.9 FALL=2 TARG v(C4) VAL=0.9 FALL=1
+* .measure tran tpd1 param='(tpdr1+tpdf1)/2'
+
+* .measure tran tpdr3 TRIG v(C_0) VAL=0.9 RISE=1 TARG v(S4) VAL=0.9 RISE=1
+* .measure tran tpdf3 TRIG v(C_0) VAL=0.9 FALL=1 TARG v(S4) VAL=0.9 FALL=1
+* .measure tran tpd3 param='(tpdr3+tpdf3)/2'
+
+* .measure tran tpdr4 TRIG v(C_0) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1 
+* .measure tran tpdf4 TRIG v(C_0) VAL=0.9 FALL=2 TARG v(C4) VAL=0.9 FALL=1 
+* .measure tran tpd4 param='(tpdr4+tpdf4)/2'
+
+
+.control
+set hcopypscolor = 1 
+set color0=white
+set color1=black
+run
+set curplottitle= Khyathi_2023102065
+plot 16+v(clk) 14+v(A4) 12+v(A3) 10+v(A2) 8+v(A1) 6+v(B4) 4+v(B3) 2+v(B2) v(B1) 
+* plot 8+v(clk) 6+v(P4) 4+v(P3) 2+v(P2) v(P1)
+* plot 8+v(clk) 6+v(G4) 4+v(G3) 2+v(G2) v(G1)
+* plot 8+v(clk) 6+v(C4) 4+v(C3) 2+v(C2) v(C1)
+* plot 8+v(clk) 6+v(S4) 4+v(S3) 2+v(S2) v(S1)
+plot 10+v(clk) 8+v(C_4) 6+v(S_4) 4+v(S_3) 2+v(S_2) v(S_1)
+* plot 8+v(clk) 6+v(A_1) 4+v(S4) 2+v(C4) v(C_0)
+* plot 8+v(clk) 6+v(SS4) 4+v(SS3) 2+v(SS2) v(SS1)
+
+
+.endc
+.end
+

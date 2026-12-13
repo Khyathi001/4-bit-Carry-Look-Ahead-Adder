@@ -1,0 +1,130 @@
+* SPICE3 file created from sum.ext - technology: scmos
+.include TSMC_180nm.txt
+.global vdd gnd
+
+Vdd vdd gnd 1.8V
+Va1 C1 gnd pulse(1.8 0 4n 0 0 1n 2n)
+Va2 C2 gnd pulse(1.8 0 4n 0 0 2n 4n)
+Va3 C3 gnd pulse(1.8 0 4n 0 0 4n 8n)
+Va4 C4 gnd pulse(1.8 0 4n 0 0 8n 16n)
+
+Vb1 P1 gnd pulse(1.8 0 4n 0 0 8n 16n)
+Vb2 P2 gnd pulse(1.8 0 4n 0 0 4n 8n)
+Vb3 P3 gnd pulse(1.8 0 4n 0 0 2n 4n)
+Vb4 P4 gnd pulse(1.8 0 4n 0 0 1n 2n)
+
+.option scale=0.09u
+
+M1000 S3 P3 C3 Vdd CMOSP w=40 l=2
++  ad=400 pd=180 as=200 ps=90
+M1001 S1 a_n42_399# P1 Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=95 ps=48
+M1002 a_n42_399# C1 gnd Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=380 ps=192
+M1003 S3 P3 a_n42_86# Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=190 ps=96
+M1004 S3 C3 P3 Vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=200 ps=90
+M1005 a_n42_n70# C4 gnd Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=0 ps=0
+M1006 S2 P2 C2 Vdd CMOSP w=40 l=2
++  ad=400 pd=180 as=200 ps=90
+M1007 a_n42_86# C3 vdd Vdd CMOSP w=40 l=2
++  ad=200 pd=90 as=800 ps=360
+M1008 a_n42_243# C2 vdd Vdd CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1009 S3 a_n42_86# P3 Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=95 ps=48
+M1010 a_n42_86# C3 gnd Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 S2 P2 a_n42_243# Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=190 ps=96
+M1012 S4 P4 a_n42_n70# Gnd CMOSN w=19 l=2
++  ad=190 pd=96 as=0 ps=0
+M1013 S2 C2 P2 Vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=200 ps=90
+M1014 a_n42_243# C2 gnd Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=0 ps=0
+M1015 S4 C4 P4 Vdd CMOSP w=40 l=2
++  ad=400 pd=180 as=200 ps=90
+M1016 S1 P1 C1 Vdd CMOSP w=40 l=2
++  ad=400 pd=180 as=200 ps=90
+M1017 S4 P4 C4 Vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=200 ps=90
+M1018 S2 a_n42_243# P2 Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=95 ps=48
+M1019 S4 a_n42_n70# P4 Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=95 ps=48
+M1020 a_n42_399# C1 vdd Vdd CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1021 S1 P1 a_n42_399# Gnd CMOSN w=19 l=2
++  ad=0 pd=0 as=0 ps=0
+M1022 a_n42_n70# C4 vdd Vdd CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1023 S1 C1 P1 Vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=200 ps=90
+C0 a_n42_243# vdd 0.45fF
+C1 P3 S3 0.98fF
+C2 C1 P1 0.16fF
+C3 C4 vdd 0.03fF
+C4 a_n42_399# S1 0.20fF
+C5 C1 vdd 0.03fF
+C6 P2 C2 0.16fF
+C7 P4 a_n42_n70# 0.05fF
+C8 C4 S4 0.52fF
+C9 C2 vdd 0.03fF
+C10 a_n42_243# S2 0.20fF
+C11 C3 vdd 0.03fF
+C12 C1 S1 0.52fF
+C13 P3 a_n42_86# 0.05fF
+C14 C3 S3 0.52fF
+C15 C4 P4 0.16fF
+C16 P1 S1 0.98fF
+C17 S2 C2 0.52fF
+C18 a_n42_86# gnd 0.22fF
+C19 C4 a_n42_n70# 0.05fF
+C20 P2 S2 0.98fF
+C21 a_n42_n70# gnd 0.22fF
+C22 C1 a_n42_399# 0.05fF
+C23 C3 a_n42_86# 0.05fF
+C24 a_n42_399# gnd 0.22fF
+C25 a_n42_86# vdd 0.45fF
+C26 a_n42_243# gnd 0.22fF
+C27 a_n42_86# S3 0.20fF
+C28 P1 a_n42_399# 0.05fF
+C29 a_n42_243# C2 0.05fF
+C30 P4 S4 0.98fF
+C31 vdd a_n42_n70# 0.45fF
+C32 C3 P3 0.16fF
+C33 a_n42_399# vdd 0.45fF
+C34 P2 a_n42_243# 0.05fF
+C35 a_n42_n70# S4 0.20fF
+C36 gnd Gnd 0.38fF
+C37 S4 Gnd 2.45fF
+C38 a_n42_n70# Gnd 0.13fF
+C39 vdd Gnd 0.45fF
+C40 P4 Gnd 1.37fF
+C41 C4 Gnd 0.56fF
+C42 S3 Gnd 2.45fF
+C43 a_n42_86# Gnd 0.05fF
+C44 P3 Gnd 1.37fF
+C45 C3 Gnd 0.23fF
+C46 S2 Gnd 2.44fF
+C47 a_n42_243# Gnd 0.05fF
+C48 P2 Gnd 1.37fF
+C49 C2 Gnd 0.20fF
+C50 S1 Gnd 2.45fF
+C51 a_n42_399# Gnd 0.59fF
+C52 P1 Gnd 1.40fF
+C53 C1 Gnd 1.25fF
+
+
+.tran 0.1n 20n
+
+.control
+run
+set curplottitle= Khyathi_2023102065_q6
+* plot 14+v(P4) 12+v(P3) 10+v(P2) 8+v(P1) 6+v(C3) 4+v(C2) 2+v(C1) v(C0)
+plot 6+v(S4) 4+v(S3) 2+v(S2) v(S1)
+.endc
+.end

@@ -1,0 +1,35 @@
+* SPICE3 file created from inverter.ext - technology: scmos
+.include TSMC_180nm.txt
+.global vdd gnd
+
+VDD vdd 0 1.8V
+VGS vin 0 DC 1.8V
+.option scale=0.09u
+
+M1000 vout vin gnd Gnd CMOSN w=20 l=2
++  ad=100 pd=50 as=100 ps=50
+M1001 vout vin vdd w_n42_n40# CMOSP w=40 l=2
++  ad=200 pd=90 as=200 ps=90
+C0 w_n42_n40# vin 0.17fF
+C1 w_n42_n40# vout 0.08fF
+C2 vin vout 0.08fF
+C3 vdd w_n42_n40# 0.15fF
+C4 vdd vout 0.41fF
+C5 gnd vout 0.24fF
+C6 gnd Gnd 0.17fF
+C7 vout Gnd 0.16fF
+C8 vdd Gnd 0.11fF
+C9 vin Gnd 0.25fF
+C10 w_n42_n40# Gnd 2.78fF
+
+.dc VGS 0 1.8 0.01
+.control
+run 
+set curplottitle= Khyathi_2023102065
+plot v(vin)
+plot v(vout)
+.endc
+.end 
+
+
+
