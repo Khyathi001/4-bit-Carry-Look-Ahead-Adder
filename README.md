@@ -69,28 +69,6 @@ Pre- and post-layout SPICE netlists are included for waveform comparison. The fl
 
 For FPGA testing, `vlsi.xdc` maps the operands, carry-in and clock to input pins and the sum and carry-out to output pins.
 
-## Repository structure
-
-```text
-.
-├── VERILOG/
-│   ├── CLA.v
-│   ├── CLA_tb.v
-│   ├── cla_adder.v
-│   ├── dff.v
-│   ├── png_block.v
-│   ├── cla_block.v
-│   ├── sum_block.v
-│   ├── vlsi.xdc
-│   └── Additional testbenches and waveform files
-├── NGSPICE/
-│   ├── final_cla.cir
-│   └── Individual circuit netlists
-└── MAGIC/
-    ├── MAGIC_Layout/
-    └── Post_Layout_NGSPICE/
-```
-
 ## Running the simulations
 
 ### Verilog
